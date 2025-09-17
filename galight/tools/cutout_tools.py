@@ -249,8 +249,7 @@ def stack_PSF(data, psf_POS_list, psf_size = 71,  oversampling=1, maxiters=10, t
     if tool == 'photutils':
         from astropy.table import Table
         from astropy.nddata import NDData
-        from photutils.psf import extract_stars
-        from photutils import EPSFBuilder 
+        from photutils.psf import extract_stars, EPSFBuilder
         stars_tbl = Table()
         stars_tbl['x'] = np.array(psf_POS_list)[:,0]
         stars_tbl['y'] = np.array(psf_POS_list)[:,1]

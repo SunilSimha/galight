@@ -11,14 +11,12 @@ from __future__ import print_function
 
 import numpy as np
 import matplotlib.pyplot as plt
-import astropy.io.fits as pyfits
 from astropy.wcs import WCS
 from galight.tools.measure_tools import measure_bkg
 from galight.tools.cutout_tools import cut_center_auto, cutout
 from copy import deepcopy
 from matplotlib.colors import LogNorm
-from galight.tools.astro_tools import plt_fits, read_pixel_scale
-import photutils
+from galight.tools.astro_tools import read_pixel_scale
 import sys
 from packaging import version
 from galight.tools.measure_tools import search_local_max, measure_FWHM
@@ -260,7 +258,7 @@ class DataProcess(object):
         elif skip == True:
             self.segm_deblend = None
             self.tbl  = None
-            from photutils import EllipticalAperture
+            from photutils.aperture import EllipticalAperture
             self.apertures = [EllipticalAperture([len(target_stamp)/2]*2, a=5, b=5, theta=0)]
             self.mask_apertures = []
             self.target_stamp = target_stamp

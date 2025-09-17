@@ -13,7 +13,7 @@ from galight.tools.astro_tools import plt_fits
 import matplotlib.pyplot as plt
 import copy
 from galight.tools.measure_tools import detect_obj, mask_obj
-from photutils import EllipticalAperture
+from photutils.aperture import EllipticalAperture
 from scipy.ndimage.interpolation import shift
 from matplotlib.ticker import AutoMinorLocator
 import photutils

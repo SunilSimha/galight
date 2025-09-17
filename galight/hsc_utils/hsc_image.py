@@ -4,7 +4,7 @@
 Import from Connor Bottrell for HSC image download
 https://github.com/cbottrell
 """
-import os,sys,time,requests
+import os, time,requests
 import tarfile,tempfile, getpass
 
 def make_cutout_list(object_id,ra,dec,tmp_dir,dr='dr3',rerun='s20a_wide',

@@ -10,7 +10,7 @@ A group of function to measure the photometry.
 
 import numpy as np
 import matplotlib.pyplot as plt
-import astropy.io.fits as pyfits
+
 
 import scipy.ndimage as ndimage
 import scipy.ndimage.filters as filters
@@ -18,13 +18,11 @@ from matplotlib.colors import LogNorm
 from matplotlib.ticker import AutoMinorLocator
 import copy
 import matplotlib
-# from photutils import make_source_mask
-from photutils.segmentation import detect_sources, deblend_sources
+
 from galight.tools.astro_tools import plt_fits 
 my_cmap = copy.copy(matplotlib.pyplot.get_cmap('gist_heat')) # copy the default cmap
 my_cmap.set_bad('black')
 import photutils
-from galight.tools.cutout_tools import stack_PSF  #!!! Will be removed in next version.
 from packaging import version
 from galight.tools.cutout_tools import pix_region
 
@@ -410,7 +408,7 @@ def measure_bkg(img, if_plot=False, nsigma=2, npixels=25):
     """
     print("Estimating the background light ... ... ...")
     from astropy.stats import SigmaClip
-    from photutils import Background2D, SExtractorBackground  
+    from photutils.background import Background2D, SExtractorBackground  
     bkg_estimator = SExtractorBackground()
     mask_1 = (np.isnan(img))
     mask_2 = (img==0)
@@ -578,14 +576,13 @@ def detect_obj(image, detect_tool = 'phot', exp_sz= 1.2, if_plot=False, auto_sor
     --------
         A list of photutils defined apeatures that cover the detected objects.
     """ 
-    from photutils import EllipticalAperture
+    from photutils.aperture import EllipticalAperture
     apertures = []
-    from photutils import detect_threshold
+    from photutils.segmentation import detect_threshold
     if detect_tool == 'phot':
         from astropy.stats import gaussian_fwhm_to_sigma
         from astropy.convolution import Gaussian2DKernel
-        from photutils import detect_sources,deblend_sources   
-        from photutils.segmentation import SourceCatalog 
+        from photutils.segmentation import detect_sources,deblend_sources, SourceCatalog 
         from astropy.convolution import convolve
         if version.parse(photutils.__version__) > version.parse("0.7"):
             threshold = detect_threshold(image, nsigma=nsigma, error = error)
@@ -912,7 +909,7 @@ def fit_data_oneD_gaussian(data, ifplot = False):
     return peak_loc, popt[2]
 
 def fit_run_result_to_apertures(fit_run):
-    from photutils import EllipticalAperture
+    from photutils.aperture import EllipticalAperture
     apertures = []
     for sersic in fit_run.final_result_galaxy:
         print(sersic)
